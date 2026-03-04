@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Playfair Display - Serif display font (pre-bundled via CDN equivalent through CSS import trick) */
+/* Using system fallback serif since no woff2 available; Fraunces is available as fallback for serif */
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* INDIAN PRIDE: Deep Emerald Green + Matte Gold */
+    /* Background: near-white ivory */
+    --background: 0.98 0.005 90;
+    --foreground: 0.15 0.02 160;
+
+    /* Card: warm ivory */
+    --card: 0.97 0.008 85;
+    --card-foreground: 0.15 0.02 160;
+
+    /* Popover */
+    --popover: 0.97 0.008 85;
+    --popover-foreground: 0.15 0.02 160;
+
+    /* Primary: Deep Emerald Green */
+    --primary: 0.36 0.12 158;
+    --primary-foreground: 0.98 0.005 90;
+
+    /* Secondary: muted emerald */
+    --secondary: 0.92 0.02 158;
+    --secondary-foreground: 0.25 0.08 158;
+
+    /* Muted: light warm gray */
+    --muted: 0.94 0.01 80;
+    --muted-foreground: 0.52 0.02 158;
+
+    /* Accent: Matte Gold */
+    --accent: 0.78 0.12 75;
+    --accent-foreground: 0.15 0.04 50;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border/Input */
+    --border: 0.88 0.02 85;
+    --input: 0.88 0.02 85;
+    --ring: 0.36 0.12 158;
+
+    /* Charts */
+    --chart-1: 0.36 0.12 158;
+    --chart-2: 0.78 0.12 75;
+    --chart-3: 0.6 0.08 158;
+    --chart-4: 0.65 0.15 75;
+    --chart-5: 0.45 0.1 158;
+
+    /* Sidebar */
+    --sidebar: 0.22 0.08 158;
+    --sidebar-foreground: 0.95 0.01 90;
+    --sidebar-primary: 0.78 0.12 75;
+    --sidebar-primary-foreground: 0.15 0.04 50;
+    --sidebar-accent: 0.30 0.1 158;
+    --sidebar-accent-foreground: 0.95 0.01 90;
+    --sidebar-border: 0.30 0.06 158;
+    --sidebar-ring: 0.78 0.12 75;
+
+    /* Custom brand tokens */
+    --emerald: 0.36 0.12 158;
+    --emerald-dark: 0.22 0.1 158;
+    --emerald-light: 0.55 0.1 158;
+    --gold: 0.78 0.12 75;
+    --gold-dark: 0.62 0.14 70;
+    --gold-light: 0.88 0.1 80;
+    --gold-muted: 0.92 0.06 80;
+
+    /* Ticker gradient */
+    --ticker-bg: 0.22 0.1 158;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", "Figtree", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: "Fraunces", "Georgia", "Times New Roman", serif;
+    font-weight: 600;
+  }
+}
+
+/* === BRAND UTILITY CLASSES === */
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", "Georgia", "Times New Roman", serif;
+  }
+
+  .text-emerald {
+    color: oklch(var(--emerald));
+  }
+
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+
+  .bg-emerald {
+    background-color: oklch(var(--emerald));
+  }
+
+  .bg-emerald-dark {
+    background-color: oklch(var(--emerald-dark));
+  }
+
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+
+  .bg-gold-muted {
+    background-color: oklch(var(--gold-muted));
+  }
+
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+
+  .border-emerald {
+    border-color: oklch(var(--emerald));
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, oklch(var(--gold-dark)), oklch(var(--gold)), oklch(var(--gold-light)));
+  }
+
+  .emerald-gradient {
+    background: linear-gradient(135deg, oklch(var(--emerald-dark)), oklch(var(--emerald)));
+  }
+
+  .luxury-card {
+    background: oklch(var(--card));
+    border: 1px solid oklch(var(--gold) / 0.3);
+    box-shadow: 0 4px 24px oklch(var(--emerald) / 0.08), 0 1px 4px oklch(var(--gold) / 0.1);
+  }
+
+  .gold-shine {
+    background: linear-gradient(90deg, oklch(var(--gold-dark)) 0%, oklch(var(--gold-light)) 50%, oklch(var(--gold-dark)) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* === TICKER ANIMATION === */
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: flex;
+  animation: ticker-scroll 28s linear infinite;
+  width: max-content;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* === FADE IN ANIMATION === */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* === BENTO GRID === */
+.bento-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+/* === PROGRESS BAR GOLD === */
+.progress-gold [data-slot="progress-indicator"],
+.progress-gold > div {
+  background: linear-gradient(90deg, oklch(var(--gold-dark)), oklch(var(--gold)));
+}
+
+/* === CUSTOM SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--emerald) / 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--emerald));
+}
+
+/* === MOBILE NAV === */
+.nav-blur {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
